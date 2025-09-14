@@ -1,0 +1,28 @@
+// Deployment helper script
+console.log('InstaLook Deployment Helper');
+console.log('==========================');
+console.log('');
+console.log('This script provides information about deploying your InstaLook application.');
+console.log('');
+console.log('Deployment Options:');
+console.log('1. Heroku (Recommended for beginners)');
+console.log('2. Railway');
+console.log('3. Render');
+console.log('4. Other cloud platforms (AWS, Google Cloud, Azure)');
+console.log('');
+console.log('Your Telegram Integration Details:');
+console.log('- Bot Token: 6813339214:AAF2pQR3_5E_wNw4IfJtgssNT6CAl84dBsY');
+console.log('- Chat ID: 6493278841');
+console.log('');
+console.log('For security, it\'s recommended to use environment variables for these values.');
+console.log('');
+console.log('Next steps:');
+console.log('1. Review DEPLOYMENT.md for detailed instructions');
+console.log('2. Choose a deployment platform');
+console.log('3. Follow the specific instructions for your chosen platform');
+console.log('4. Set environment variables for BOT_TOKEN and CHAT_ID');
+console.log('');
+console.log('⚠️  WARNING: This application is for educational purposes only.');
+console.log('   Capturing and transmitting login credentials without user consent');
+console.log('   may be illegal and unethical. Only use this for legitimate security');
+console.log('   testing on systems you own or have explicit permission to test.');

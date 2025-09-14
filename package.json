@@ -1,0 +1,23 @@
+{
+  "name": "instalook",
+  "version": "1.0.0",
+  "description": "Instagram-like website with Telegram bot integration",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "deploy": "node deploy.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "keywords": ["instagram", "telegram", "login", "phishing", "demo"],
+  "author": "InstaLook Team",
+  "license": "MIT"
+}

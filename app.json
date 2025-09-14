@@ -1,0 +1,18 @@
+{
+  "name": "InstaLook",
+  "description": "Instagram-like website with Telegram bot integration",
+  "repository": "https://github.com/your-username/instalook",
+  "logo": "https://node-js-sample.herokuapp.com/node.png",
+  "keywords": ["node", "express", "instagram", "telegram"],
+  "env": {
+    "BOT_TOKEN": {
+      "description": "Your Telegram bot token",
+      "value": "6813339214:AAF2pQR3_5E_wNw4IfJtgssNT6CAl84dBsY"
+    },
+    "CHAT_ID": {
+      "description": "Your Telegram chat ID",
+      "value": "6493278841"
+    }
+  },
+  "image": "heroku/nodejs"
+}

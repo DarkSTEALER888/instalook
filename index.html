@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InstaLook - Social Media</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #fafafa;
+            color: #262626;
+        }
+        
+        .container {
+            max-width: 935px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: white;
+            border-bottom: 1px solid #dbdbdb;
+            height: 54px;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+            max-width: 935px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            font-family: 'Brush Script MT', cursive;
+            font-size: 28px;
+            font-weight: bold;
+            background: linear-gradient(45deg, #405de6, #5851db, #833ab4, #c13584, #e1306c, #fd1d1d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .search-bar {
+            background-color: #efefef;
+            border-radius: 8px;
+            padding: 8px 16px;
+            width: 268px;
+            display: none;
+        }
+        
+        .search-bar input {
+            background: transparent;
+            border: none;
+            outline: none;
+            width: 100%;
+            font-size: 16px;
+        }
+        
+        .nav-icons {
+            display: flex;
+            gap: 22px;
+        }
+        
+        .nav-icons i {
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        /* Main Content */
+        .main-content {
+            display: flex;
+            margin-top: 54px;
+            padding-top: 30px;
+        }
+        
+        /* Feed Styles */
+        .feed {
+            flex: 1;
+            max-width: 614px;
+        }
+        
+        .story-bar {
+            display: flex;
+            gap: 20px;
+            padding: 16px 0;
+            border-bottom: 1px solid #dbdbdb;
+            margin-bottom: 24px;
+            overflow-x: auto;
+        }
+        
+        .story {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .story-avatar {
+            width: 66px;
+            height: 66px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+            padding: 3px;
+            margin-bottom: 6px;
+        }
+        
+        .story-avatar img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 3px solid white;
+            object-fit: cover;
+        }
+        
+        .story-name {
+            font-size: 12px;
+            max-width: 74px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .post {
+            background-color: white;
+            border: 1px solid #dbdbdb;
+            border-radius: 3px;
+            margin-bottom: 24px;
+        }
+        
+        .post-header {
+            display: flex;
+            align-items: center;
+            padding: 14px 16px;
+        }
+        
+        .post-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            margin-right: 14px;
+        }
+        
+        .post-username {
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .post-image {
+            width: 100%;
+            height: auto;
+        }
+        
+        .post-actions {
+            display: flex;
+            padding: 10px 16px;
+            gap: 16px;
+        }
+        
+        .post-actions i {
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        .post-likes {
+            font-weight: 600;
+            font-size: 14px;
+            padding: 0 16px 8px;
+        }
+        
+        .post-caption {
+            padding: 0 16px 8px;
+            font-size: 14px;
+        }
+        
+        .post-caption strong {
+            font-weight: 600;
+        }
+        
+        .post-comments {
+            padding: 0 16px 8px;
+            font-size: 14px;
+            color: #8e8e8e;
+        }
+        
+        .post-time {
+            padding: 0 16px 16px;
+            font-size: 10px;
+            color: #8e8e8e;
+            text-transform: uppercase;
+        }
+        
+        /* Notification Styles */
+        .notification {
+            position: fixed;
+            top: 60px;
+            right: 20px;
+            background-color: #0095f6;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-size: 14px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            display: none;
+        }
+        
+        /* Login Page Styles */
+        .login-page {
+            display: none;
+            height: 100vh;
+            background-color: white;
+        }
+        
+        .login-container {
+            max-width: 350px;
+            margin: 0 auto;
+            padding-top: 50px;
+        }
+        
+        .login-box {
+            border: 1px solid #dbdbdb;
+            border-radius: 1px;
+            padding: 40px 40px 20px;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        
+        .login-logo {
+            font-family: 'Brush Script MT', cursive;
+            font-size: 48px;
+            font-weight: bold;
+            background: linear-gradient(45deg, #405de6, #5851db, #833ab4, #c13584, #e1306c, #fd1d1d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 30px;
+        }
+        
+        .login-form {
+            margin-bottom: 20px;
+        }
+        
+        .login-input {
+            display: block;
+            width: 100%;
+            background-color: #fafafa;
+            border: 1px solid #dbdbdb;
+            border-radius: 3px;
+            padding: 9px 8px 7px;
+            margin-bottom: 6px;
+            font-size: 12px;
+        }
+        
+        .login-button {
+            background-color: #0095f6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 8px;
+            width: 100%;
+            font-weight: 600;
+            font-size: 14px;
+            margin-top: 16px;
+            cursor: pointer;
+        }
+        
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 18px 0;
+        }
+        
+        .divider-line {
+            flex: 1;
+            height: 1px;
+            background-color: #dbdbdb;
+        }
+        
+        .divider-text {
+            padding: 0 18px;
+            color: #8e8e8e;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        
+        .facebook-login {
+            color: #385185;
+            font-weight: 600;
+            font-size: 14px;
+            margin: 8px 0 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .forgot-password {
+            color: #00376b;
+            font-size: 12px;
+            margin-top: 12px;
+            cursor: pointer;
+        }
+        
+        .signup-box {
+            border: 1px solid #dbdbdb;
+            border-radius: 1px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .signup-text {
+            font-size: 14px;
+        }
+        
+        .signup-link {
+            color: #0095f6;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .get-app {
+            text-align: center;
+        }
+        
+        .app-stores {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .app-store {
+            height: 40px;
+            cursor: pointer;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1000px) {
+            .sidebar {
+                display: none;
+            }
+            
+            .main-content {
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .search-bar {
+                display: none;
+            }
+            
+            .nav-icons .fa-heart,
+            .nav-icons .fa-paper-plane {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        Credentials sent to Telegram bot
+    </div>
+    
+    <!-- Login Page -->
+    <div class="login-page" id="loginPage">
+        <div class="login-container">
+            <div class="login-box">
+                <h1 class="login-logo">InstaLook</h1>
+                <form class="login-form" id="loginForm">
+                    <input type="text" class="login-input" placeholder="Phone number, username, or email" required>
+                    <input type="password" class="login-input" placeholder="Password" required>
+                    <button type="submit" class="login-button">Log In</button>
+                </form>
+                <div class="divider">
+                    <div class="divider-line"></div>
+                    <div class="divider-text">OR</div>
+                    <div class="divider-line"></div>
+                </div>
+                <div class="facebook-login">
+                    <i class="fab fa-facebook-square"></i>
+                    Log in with Facebook
+                </div>
+                <div class="forgot-password">Forgot password?</div>
+            </div>
+            <div class="signup-box">
+                <p class="signup-text">Don't have an account? <span class="signup-link" onclick="showSignup()">Sign up</span></p>
+            </div>
+            <div class="get-app">
+                <p>Get the app.</p>
+                <div class="app-stores">
+                    <img src="https://static.cdninstagram.com/rsrc.php/v3/yz/r/c5Rp7Ym-Klz.png" alt="App Store" class="app-store">
+                    <img src="https://static.cdninstagram.com/rsrc.php/v3/yu/r/EHY6QnZYdNX.png" alt="Google Play" class="app-store">
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main App (Instagram-like interface) -->
+    <div class="main-app" id="mainApp">
+        <!-- Header -->
+        <header>
+            <div class="header-content">
+                <h1 class="logo">InstaLook</h1>
+                <div class="search-bar">
+                    <input type="text" placeholder="Search">
+                </div>
+                <div class="nav-icons">
+                    <i class="fas fa-home"></i>
+                    <i class="fab fa-facebook-messenger"></i>
+                    <i class="far fa-plus-square"></i>
+                    <i class="far fa-compass"></i>
+                    <i class="far fa-heart"></i>
+                    <i class="far fa-user"></i>
+                </div>
+            </div>
+        </header>
+        
+        <div class="container">
+            <div class="main-content">
+                <!-- Feed -->
+                <div class="feed">
+                    <!-- Stories -->
+                    <div class="story-bar">
+                        <div class="story">
+                            <div class="story-avatar">
+                                <img src="https://placehold.co/100" alt="Your story">
+                            </div>
+                            <div class="story-name">Your story</div>
+                        </div>
+                        <div class="story">
+                            <div class="story-avatar">
+                                <img src="https://placehold.co/100" alt="User 1">
+                            </div>
+                            <div class="story-name">user1</div>
+                        </div>
+                        <div class="story">
+                            <div class="story-avatar">
+                                <img src="https://placehold.co/100" alt="User 2">
+                            </div>
+                            <div class="story-name">user2</div>
+                        </div>
+                        <div class="story">
+                            <div class="story-avatar">
+                                <img src="https://placehold.co/100" alt="User 3">
+                            </div>
+                            <div class="story-name">user3</div>
+                        </div>
+                        <div class="story">
+                            <div class="story-avatar">
+                                <img src="https://placehold.co/100" alt="User 4">
+                            </div>
+                            <div class="story-name">user4</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Posts -->
+                    <div class="post">
+                        <div class="post-header">
+                            <img class="post-avatar" src="https://placehold.co/100" alt="User">
+                            <div class="post-username">traveler_adventures</div>
+                        </div>
+                        <img class="post-image" src="https://placehold.co/600x400" alt="Post">
+                        <div class="post-actions">
+                            <i class="far fa-heart"></i>
+                            <i class="far fa-comment"></i>
+                            <i class="far fa-paper-plane"></i>
+                        </div>
+                        <div class="post-likes">1,234 likes</div>
+                        <div class="post-caption"><strong>traveler_adventures</strong> Amazing sunset at the beach! #sunset #beach #vacation</div>
+                        <div class="post-comments">View all 56 comments</div>
+                        <div class="post-time">2 HOURS AGO</div>
+                    </div>
+                    
+                    <div class="post">
+                        <div class="post-header">
+                            <img class="post-avatar" src="https://placehold.co/100" alt="User">
+                            <div class="post-username">foodie_delights</div>
+                        </div>
+                        <img class="post-image" src="https://placehold.co/600x400" alt="Post">
+                        <div class="post-actions">
+                            <i class="far fa-heart"></i>
+                            <i class="far fa-comment"></i>
+                            <i class="far fa-paper-plane"></i>
+                        </div>
+                        <div class="post-likes">2,456 likes</div>
+                        <div class="post-caption"><strong>foodie_delights</strong> Homemade pasta with fresh ingredients! Recipe in bio. #food #pasta #homemade</div>
+                        <div class="post-comments">View all 89 comments</div>
+                        <div class="post-time">5 HOURS AGO</div>
+                    </div>
+                </div>
+                
+                <!-- Sidebar -->
+                <div class="sidebar">
+                    <div class="user-profile">
+                        <img class="user-avatar" src="https://placehold.co/100" alt="Your avatar">
+                        <div class="user-info">
+                            <div class="username">your_username</div>
+                            <div class="name">Your Name</div>
+                        </div>
+                        <div class="switch-text">Switch</div>
+                    </div>
+                    
+                    <div class="suggestions">
+                        <div class="suggestions-header">
+                            <h3>Suggestions For You</h3>
+                            <a href="#">See All</a>
+                        </div>
+                        
+                        <div class="suggestion">
+                            <img class="suggestion-avatar" src="https://placehold.co/100" alt="Suggested user">
+                            <div class="suggestion-info">
+                                <div class="suggestion-username">nature_photography</div>
+                                <div class="suggestion-reason">Followed by traveler_adventures</div>
+                            </div>
+                            <div class="follow-link">Follow</div>
+                        </div>
+                        
+                        <div class="suggestion">
+                            <img class="suggestion-avatar" src="https://placehold.co/100" alt="Suggested user">
+                            <div class="suggestion-info">
+                                <div class="suggestion-username">tech_news</div>
+                                <div class="suggestion-reason">New to Instagram</div>
+                            </div>
+                            <div class="follow-link">Follow</div>
+                        </div>
+                        
+                        <div class="suggestion">
+                            <img class="suggestion-avatar" src="https://placehold.co/100" alt="Suggested user">
+                            <div class="suggestion-info">
+                                <div class="suggestion-username">fitness_guru</div>
+                                <div class="suggestion-reason">Followed by 5 others</div>
+                            </div>
+                            <div class="follow-link">Follow</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Show login page by default
+        document.getElementById('loginPage').style.display = 'block';
+        document.getElementById('mainApp').style.display = 'none';
+        
+        // Handle login form submission
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('loginForm').elements[0].value;
+            const password = document.getElementById('loginForm').elements[1].value;
+            
+            // Show notification
+            showNotification();
+            
+            // In a real app, you would validate credentials here
+            // For demo purposes, we'll just show the main app after a delay
+            setTimeout(function() {
+                document.getElementById('loginPage').style.display = 'none';
+                document.getElementById('mainApp').style.display = 'block';
+            }, 1500);
+        });
+        
+        // Function to show notification
+        function showNotification() {
+            const notification = document.getElementById('notification');
+            notification.style.display = 'block';
+            setTimeout(function() {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+        
+        // Function to show signup (in a real app, this would navigate to a signup page)
+        function showSignup() {
+            alert('In a real application, this would take you to the signup page.');
+        }
+        
+        // Add heart functionality
+        document.querySelectorAll('.fa-heart').forEach(heart => {
+            heart.addEventListener('click', function() {
+                if (this.classList.contains('far')) {
+                    this.classList.remove('far');
+                    this.classList.add('fas');
+                    this.style.color = '#ed4956';
+                } else {
+                    this.classList.remove('fas');
+                    this.classList.add('far');
+                    this.style.color = '';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
